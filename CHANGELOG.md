@@ -1,3 +1,21 @@
+## 17.0.1.320
+
+**CN:**
+
+1、以下 AI APP 图标适配萌娘样式：Gemini、Grok、DeepSeek、豆包、千问、Claude、ChatGPT。
+
+2、全部叠加层重签为 V1 + V2 + V3 签名，清单统一为 SDK 37。
+
+3、设置的声音与振动页面顶部图标适配 PUI Themed。
+
+**EN:**
+
+1. Added Moe-style icons for these AI apps: Gemini, Grok, DeepSeek, Doubao, Qwen, Claude, ChatGPT.
+
+2. All overlays are re-signed with v1 + v2 + v3 signatures, with manifests unified to SDK 37.
+
+3. The top icons of the Sound & Vibration page in Settings now follow PUI Themed.
+
 ## 17.0.1.311
 
 **CN:**
