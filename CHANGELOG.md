@@ -1,3 +1,25 @@
+## 17.0.1.321
+
+**CN:**
+
+1、以下 AI APP 图标适配萌娘样式：Gemini、Grok、DeepSeek、豆包、千问、Claude、ChatGPT。
+
+2、全部叠加层重签为 V1 + V2 + V3 签名。
+
+3、设置的声音与振动页面顶部图标适配 PUI Themed。
+
+4、删除 AntiDizzyIcon 叠加层，静态 RRO 全部移除。
+
+**EN:**
+
+1. Added Moe-style icons for these AI apps: Gemini, Grok, DeepSeek, Doubao, Qwen, Claude, ChatGPT.
+
+2. All overlays are re-signed with v1 + v2 + v3 signatures.
+
+3. The top icons of the Sound & Vibration page in Settings now follow PUI Themed.
+
+4. Removed the AntiDizzyIcon overlay; all the offending static RROs are gone.
+
 ## 17.0.1.320
 
 **CN:**
