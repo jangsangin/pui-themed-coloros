@@ -1,3 +1,17 @@
+## 17.0.2.324
+
+**CN:**
+
+1、针对 SukiSU：调整萌娘 AI 图标载入脚本的时间戳，防止系统覆盖。
+
+2、针对 SukiSU：调整萌娘 AI 图标的卸载脚本，清理图标缓存。
+
+**EN:**
+
+1. For SukiSU: adjusted the timestamp handling in the Moe AI icon loading script to prevent the system from overwriting the icons.
+
+2. For SukiSU: updated the Moe AI icon uninstall script to clean up the icon cache.
+
 ## 17.0.1.321
 
 **CN:**

@@ -10,11 +10,36 @@
 MODDIR=${0%/*}
 SRC="$MODDIR/moeicons/uxicons"
 DST="/data/oplus/uxicons"
+BAK=/data/adb/pui_theme/uxicons_backup
 LOG=/data/local/tmp/pui_theme.log
 CHECK_ONLY=0
 [ "$1" = "--check" ] && CHECK_ONLY=1
 
 [ -d "$SRC" ] || exit 0
+
+# ---------------------------------------------------------------
+# 第一次写入前，把系统原有的图标备份一份（只做一次）。
+# 卸载模块时 uninstall.sh 会把备份还原，避免“卸了模块图标还在/变不回原样”。
+# ---------------------------------------------------------------
+if [ "$CHECK_ONLY" = "0" ] && [ ! -f "$BAK/.initialized" ]; then
+    for d in "$SRC"/*; do
+        [ -d "$d" ] || continue
+        pkg=${d##*/}
+        for f in "$d"/*; do
+            [ -f "$f" ] || continue
+            name=${f##*/}
+            out="$DST/$pkg/$name"
+            # 只备份系统真实生成过的文件；我们自己的（尺寸一致）不备份
+            if [ -f "$out" ] && [ "$(stat -c %s "$out" 2>/dev/null)" != "$(stat -c %s "$f" 2>/dev/null)" ]; then
+                mkdir -p "$BAK/$pkg" 2>/dev/null
+                cp -f "$out" "$BAK/$pkg/$name" 2>/dev/null
+            fi
+        done
+    done
+    mkdir -p "$BAK" 2>/dev/null
+    : > "$BAK/.initialized" 2>/dev/null
+    command -v log >/dev/null 2>&1 && log -t PUITheme "icons: originals backed up to $BAK" 2>/dev/null
+fi
 
 # 拿一个现成的图标目录当模板
 REF=""
@@ -76,12 +101,19 @@ for d in "$SRC"/*; do
                 n=$((n + 1))
             fi
         fi
+        # 关键：把 mtime 改成一个很早的固定时间，避免 com.oplus.uxdesign 认为
+        # 图标是“新生成的文件”而重新渲染覆盖我们（实测会被反复抢回去）
+        touch -t 202001010000 "$out" 2>/dev/null
     done
     echo "图标完成 $pkg: $n 个文件" >> "$LOG"
+    command -v log >/dev/null 2>&1 && log -t PUITheme "icons $pkg written: $n" 2>/dev/null
 done
 
 if [ "$CHECK_ONLY" = "1" ]; then
-    [ "$changed" -gt 0 ] && exit 1
+    if [ "$changed" -gt 0 ]; then
+        command -v log >/dev/null 2>&1 && log -t PUITheme "icons check: $changed file(s) overwritten by system" 2>/dev/null
+        exit 1
+    fi
     exit 0
 fi
 exit 0
