@@ -1,0 +1,38 @@
+name: 모듈 zip 빌드
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 모듈 zip 만들기
+        id: build
+        run: |
+          OUT=$(./build.sh)
+          echo "zip=$OUT" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$OUT" .zip)" >> "$GITHUB_OUTPUT"
+
+      # Actions 아티팩트는 다운로드 시 zip으로 한 번 더 감싸지므로,
+      # 받은 파일을 풀면 나오는 PUI-Theme-ColorOS17-*.zip 을 KernelSU에서 설치하세요.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build.outputs.name }}
+          path: ${{ steps.build.outputs.zip }}
+          compression-level: 0
+
+      - name: 태그 푸시 시 릴리스에 첨부
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.build.outputs.zip }}
